@@ -5,7 +5,7 @@ import (
 	"os"
 	"time"
 
-	ratelimiter "github.com/coding-interview/rate-limiter/server/rate-limiter"
+	ratelimiter "github.com/coding-interview/rate-limiter/server/ratelimiter"
 )
 
 func main() {
@@ -20,12 +20,11 @@ func main() {
 		panic("Unsupported rate limiter type")
 	}
 
-	allowed := limiter.Allow("user123")
+	result := limiter.Allow("user123")
 
-	if allowed {
+	if result.Allowed {
 		log.Println("Request allowed")
 	} else {
 		log.Println("Request denied")
 	}
-
 }

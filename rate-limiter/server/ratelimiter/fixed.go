@@ -21,13 +21,13 @@ func NewFixedRateLimiter(limit int, window time.Duration) RateLimiter {
 	}
 }
 
-func (rl *fixedRateLimiter) Allow(key string) bool {
+func (rl *fixedRateLimiter) Allow(key string) Result {
 	rl.mutex.Lock()
 	defer rl.mutex.Unlock()
 
 	count, exists := rl.requests[key]
 	if count > rl.limit {
-		return false
+		return Result{Allowed: false}
 	}
 
 	if count < rl.limit {
@@ -38,7 +38,7 @@ func (rl *fixedRateLimiter) Allow(key string) bool {
 		go rl.resetCounter(key)
 	}
 
-	return true
+	return Result{Allowed: true}
 }
 
 func (rl *fixedRateLimiter) resetCounter(key string) {

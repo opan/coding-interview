@@ -44,19 +44,19 @@ func (rl *fixedRateLimiter) Allow(key string) Result {
 
 		currentWindow := now.Truncate(rl.window)
 
-		if !currentWindow.Equal(rl.windowStart) {
-			rl.windowStart = currentWindow
-			rl.requests[key] = 0
+		req, exists := rl.requests[key]
+
+		if !currentWindow.Equal(req.windowStart) {
+			req.windowStart = currentWindow
+			req.count = 0
 		}
 	*/
 
-	if req.count > rl.limit {
+	if req.count >= rl.limit {
 		return Result{Allowed: false}
 	}
 
-	if req.count < rl.limit {
-		rl.requests[key].count++
-	}
+	req.count++
 
 	return Result{Allowed: true}
 }

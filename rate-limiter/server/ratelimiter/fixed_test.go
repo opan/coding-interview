@@ -19,7 +19,7 @@ func TestFixedRateLimiter(t *testing.T) {
 	}
 
 	// Third request should be denied
-	if !limiter.Allow("user1").Allowed {
+	if limiter.Allow("user1").Allowed {
 		t.Error("Expected third request to be denied")
 	}
 

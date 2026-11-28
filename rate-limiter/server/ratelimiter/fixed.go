@@ -34,7 +34,8 @@ func (rl *fixedRateLimiter) Allow(key string) Result {
 	req, exists := rl.requests[key]
 
 	if !exists || now.Sub(req.windowStart) >= rl.window {
-		rl.requests[key] = &counter{windowStart: now}
+		req = &counter{windowStart: now}
+		rl.requests[key] = req
 	}
 
 	/*
@@ -58,11 +59,4 @@ func (rl *fixedRateLimiter) Allow(key string) Result {
 	}
 
 	return Result{Allowed: true}
-}
-
-func (rl *fixedRateLimiter) resetCounter(key string) {
-	time.Sleep(rl.window)
-	rl.mutex.Lock()
-	delete(rl.requests, key)
-	rl.mutex.Unlock()
 }
